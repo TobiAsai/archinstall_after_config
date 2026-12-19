@@ -20,7 +20,7 @@ sudo pacman -Syu --needed \
   avahi nss-mdns smartmontools unrar unzip p7zip btop fastfetch vim \
   flatpak starship eza bat dust procs zoxide fd ripgrep \
   plymouth snap-pac inotify-tools jq btrfs-assistant \
-  fwupd man-db wl-clipboard plasma-disks lazygit less
+  fwupd man-db wl-clipboard plasma-disks lazygit less chromium
 
 sudo pacman -S --needed \
   intel-media-driver libva-intel-driver libvpl mesa vpl-gpu-rt \
@@ -121,7 +121,8 @@ kitty.desktop
 Alacritty.desktop
 EOF
 
-paru -S --needed zerx-lab-fluxdown-bin brave-origin-bin
+# brave-origin-bin 暫時使用chromium
+paru -S --needed zerx-lab-fluxdown-bin 
 
 cd ~
 paru -S --needed limine-snapper-sync limine-mkinitcpio-hook
