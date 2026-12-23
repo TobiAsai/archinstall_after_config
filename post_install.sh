@@ -20,7 +20,7 @@ sudo pacman -Syu --needed \
   avahi nss-mdns smartmontools unrar unzip p7zip btop fastfetch vim \
   flatpak starship eza bat dust procs zoxide fd ripgrep \
   plymouth snap-pac inotify-tools jq btrfs-assistant \
-  fwupd man-db wl-clipboard plasma-disks lazygit less
+  fwupd man-db wl-clipboard plasma-disks lazygit less wget
 
 sudo pacman -S --needed \
   intel-media-driver libva-intel-driver libvpl mesa vpl-gpu-rt \
