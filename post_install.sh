@@ -5,6 +5,18 @@ sudo sed -i 's/^#Color/Color/' /etc/pacman.conf
 sudo sed -i 's/^#VerbosePkgLists/VerbosePkgLists/' /etc/pacman.conf
 grep -q '^ILoveCandy' /etc/pacman.conf || sudo sed -i '/^Color/a ILoveCandy' /etc/pacman.conf
 
+# 添加vial udev規則
+USER_GID="$(id -g "${SUDO_USER:-$USER}")"
+sudo tee /etc/udev/rules.d/59-vial.rules > /dev/null <<EOF
+# USB 連線（所有 Vial 鍵盤通用）
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{serial}=="*vial:f64c2b3c*", MODE="0660", GROUP="${USER_GID}", TAG+="uaccess", TAG+="udev-acl"
+
+# 藍牙連線（匹配鍵盤名稱）
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{name}=="*PH60-SC_V2_EVO*", MODE="0660", GROUP="${USER_GID}", TAG+="uaccess", TAG+="udev-acl"
+EOF
+sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=hidraw
+
+
 sudo pacman -Syu --needed \
   base-devel fish git openssh \
   plasma-desktop plasma-login-manager plasma-nm plasma-pa plasma-firewall \
