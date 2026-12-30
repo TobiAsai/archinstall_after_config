@@ -71,7 +71,7 @@ end
 # bin
 fish_add_path '/home/asai/.local/bin'
 
-#cargo
+# cargo
 fish_add_path ~/.cargo/bin
 EOF
 
