@@ -67,6 +67,12 @@ if status is-interactive
     abbr -a grep rg
     abbr -a find fd
 end
+
+# bin
+fish_add_path '/home/asai/.local/bin'
+
+#cargo
+fish_add_path ~/.cargo/bin
 EOF
 
 starship preset nerd-font-symbols -o ~/.config/starship.toml
